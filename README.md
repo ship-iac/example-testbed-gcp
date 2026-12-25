@@ -2,7 +2,35 @@
 
 The test repository of [shipmate](https://github.com/ship-iac/shipmate). It holds failures on purpose, a benchmark and settings to avoid, so do not copy it. Start from [example-tfvars-gcp](https://github.com/ship-iac/example-tfvars-gcp), [example-folders-gcp](https://github.com/ship-iac/example-folders-gcp) or [example-workspaces-gcp](https://github.com/ship-iac/example-workspaces-gcp).
 
-It has no components yet.
+| Component | Environments | Applies after | What it is for |
+| --- | --- | --- | --- |
+| [`dns`](dns) | `prod` | | a graph of five levels that crosses environments |
+| [`network`](network) | `dev` | `dns` | the same graph |
+| [`auth`](auth), [`workers`](workers) | `dev` | `network` | the same graph |
+| [`app`](app) | `dev`, `prod` | `auth`, `workers` | the same graph |
+| [`tenant`](tenant) | `dev`, `prod` | `app` | the same graph |
+| [`failure`](failure) | `dev` | | fails when `terraform.tfvars` says so |
+| [`bench/l0`](bench/l0) to `l3` | `dev` | the one before | the benchmark's fast chain |
+| [`bench/s0`](bench/s0), `s1` | `dev` | the one before | its slow chain: `s0` waits 90 seconds when `release` changes |
+
+Each component creates one storage object. [`.github/shipmate-config.yml`](.github/shipmate-config.yml) sets the environments, and `root.tm.hcl` generates `backend.tf` and `provider.tf`. [Terramate](https://terramate.io/) gives every run its own `TF_DATA_DIR`, set in `terramate.tm.hcl`.
+
+The nightly sweep leaves out `failure` and `bench`, whose state differs from `main` after a closed pull request, and `app` and `tenant` in `prod`.
+
+## Tests by hand
+
+Each one starts with a new pull request, except the stale plan: it continues the failed apply on the same commit.
+
+| Test | Do | Expect |
+| --- | --- | --- |
+| Failed plan | Set `fail = "plan"` in `failure/terraform.tfvars` | The plan fails with `Resource precondition failed` |
+| Failed apply | Set `fail = "apply"`, comment `shipmate apply` | The apply fails and `shipmate / gate` stays pending |
+| Stale plan | After the failed apply, comment `shipmate apply` again | OpenTofu refuses with `Saved plan is stale` |
+| Refused review | Change `network`, run `test-approve.yml` with `REQUEST_CHANGES`, comment `shipmate apply` | shipmate refuses until `test-approve.yml` runs with `APPROVE` |
+| Drift | Change `network`, comment `shipmate apply`, close the pull request, run `drift.yml` | A drift pull request opens. `shipmate apply dev` on it restores `main`, and it closes itself |
+| Old generated code | Edit `root.tm.hcl` without `terramate generate` | The plan run refuses |
+
+Close the pull requests of these tests without merging. The next one plans the component again, so nothing needs a reset.
 
 ## Unsafe settings
 
