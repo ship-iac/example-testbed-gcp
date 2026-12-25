@@ -1,0 +1,33 @@
+name: test-approve
+# Posts a review as github-actions[bot], because GitHub does not let the author of a pull request
+# review it. For tests of shipmate only.
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+      event:
+        description: Review to post
+        required: false
+        default: APPROVE
+        type: choice
+        options:
+          - APPROVE
+          - REQUEST_CHANGES
+permissions:
+  pull-requests: write
+jobs:
+  review:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Post review as github-actions[bot]
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.inputs.pr }}
+          EVENT: ${{ github.event.inputs.event }}
+        run: |
+          set -euo pipefail
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR/reviews" \
+            -f event="$EVENT" \
+            -f body="Test review ($EVENT) from test-approve.yml."
