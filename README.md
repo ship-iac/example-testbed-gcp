@@ -33,7 +33,7 @@ Each one starts with a new pull request, except the stale plan: it continues the
 | Drift | Change `network`, comment `shipmate apply`, close the pull request, run `drift.yml` | A drift pull request opens. `shipmate apply dev` on it restores `main`, and it closes itself |
 | Old generated code | Edit `root.tm.hcl` without `terramate generate` | The plan run refuses |
 
-Give every change a value the component has not had yet, and close the pull requests without merging. Then run `drift.yml` and comment `shipmate apply` on each drift pull request it opens: that restores `box` and `network`. `failure` needs no reset.
+Give every change a value the component has not had yet, and close the pull requests without merging. Then run `drift.yml` and comment `shipmate apply` on each open drift pull request: that restores `box` and `network`. `failure` needs no reset.
 
 ## Unsafe settings
 
