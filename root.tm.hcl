@@ -23,7 +23,7 @@ generate_hcl "provider.tf" {
     }
     provider "google" {
       project = "project-e3533297-f57e-4825-a0c"
-      region  = "us-east1"
+      region  = "us-east4"
     }
   }
 }
