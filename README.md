@@ -10,6 +10,7 @@ The test repository of [shipmate](https://github.com/ship-iac/shipmate). It hold
 | [`app`](app) | `dev`, `prod` | `auth`, `workers` | the same graph |
 | [`tenant`](tenant) | `dev`, `prod` | `app` | the same graph |
 | [`failure`](failure) | `dev` | | fails when `terraform.tfvars` says so |
+| [`box`](box) | `sandbox` | | applies on its own after its plan |
 | [`bench/l0`](bench/l0) to `l3` | `dev` | the one before | the benchmark's fast chain |
 | [`bench/s0`](bench/s0), `s1` | `dev` | the one before | its slow chain: `s0` waits 90 seconds when `release` changes |
 
@@ -26,11 +27,13 @@ Each one starts with a new pull request, except the stale plan: it continues the
 | Failed plan | Set `fail = "plan"` in `failure/terraform.tfvars` | The plan fails with `Resource precondition failed` |
 | Failed apply | Set `fail = "apply"`, comment `shipmate apply` | The apply fails and `shipmate / gate` stays pending |
 | Stale plan | After the failed apply, comment `shipmate apply` again | OpenTofu refuses with `Saved plan is stale` |
+| Automatic apply | Change `box` | It applies without a comment |
+| Automatic apply that waits | Change `box` and `network` | `box` stays pending, also after `shipmate apply dev`. `shipmate apply` applies it |
 | Refused review | Change `network`, run `test-approve.yml` with `REQUEST_CHANGES`, comment `shipmate apply` | shipmate refuses until `test-approve.yml` runs with `APPROVE` |
 | Drift | Change `network`, comment `shipmate apply`, close the pull request, run `drift.yml` | A drift pull request opens. `shipmate apply dev` on it restores `main`, and it closes itself |
 | Old generated code | Edit `root.tm.hcl` without `terramate generate` | The plan run refuses |
 
-Close the pull requests of these tests without merging. The next one plans the component again, so nothing needs a reset.
+Give every change a value the component has not had yet, and close the pull requests without merging. Then run `drift.yml` and comment `shipmate apply` on each drift pull request it opens: that restores `box` and `network`. `failure` needs no reset.
 
 ## Unsafe settings
 
