@@ -1,1 +1,1 @@
-fail = "plan"
+fail = "apply"
