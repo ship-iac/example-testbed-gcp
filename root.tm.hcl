@@ -1,5 +1,6 @@
 # One state bucket per environment, from one block: OpenTofu reads var.env before it opens the backend.
 generate_hcl "backend.tf" {
+  condition = !tm_contains(terramate.stack.tags, "test/no-backend")
   content {
     terraform {
       backend "gcs" {
