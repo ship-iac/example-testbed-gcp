@@ -1,37 +1,47 @@
 # One directory per component runs once per environment. `TF_VAR_env` tells the runs apart.
 layout: tf_vars
 
+# Every id is a repository variable, read with `{vars: NAME}`.
 identities:
   dev:
     gcp:
-      provider: projects/160573387800/locations/global/workloadIdentityPools/github/providers/github
-      plan: shipmate-dev-plan@project-e3533297-f57e-4825-a0c.iam.gserviceaccount.com
-      apply: shipmate-dev-apply@project-e3533297-f57e-4825-a0c.iam.gserviceaccount.com
+      provider: {vars: GCP_PROVIDER}
+      plan: {vars: GCP_DEV_PLAN}
+      apply: {vars: GCP_DEV_APPLY}
   prod:
     gcp:
-      provider: projects/160573387800/locations/global/workloadIdentityPools/github/providers/github
-      plan: shipmate-prod-plan@project-e3533297-f57e-4825-a0c.iam.gserviceaccount.com
-      apply: shipmate-prod-apply@project-e3533297-f57e-4825-a0c.iam.gserviceaccount.com
+      provider: {vars: GCP_PROVIDER}
+      plan: {vars: GCP_PROD_PLAN}
+      apply: {vars: GCP_PROD_APPLY}
   # `split: false` plans with the apply account, so this one reaches only the sandbox buckets.
   sandbox:
     gcp:
-      provider: projects/160573387800/locations/global/workloadIdentityPools/github/providers/github
-      apply: shipmate-sandbox@project-e3533297-f57e-4825-a0c.iam.gserviceaccount.com
+      provider: {vars: GCP_PROVIDER}
+      apply: {vars: GCP_SANDBOX_APPLY}
 
 environments:
   dev:
     identity: dev
-    vars: {TF_VAR_env: dev}
+    vars:
+      TF_VAR_env: dev
+      TF_VAR_project_id: {vars: GCP_PROJECT_ID}
+      TF_VAR_project_number: {vars: GCP_PROJECT_NUMBER}
 
   # No `needs`: the order between dev and prod comes only from `after` in the components.
   prod:
     identity: prod
-    vars: {TF_VAR_env: prod}
+    vars:
+      TF_VAR_env: prod
+      TF_VAR_project_id: {vars: GCP_PROJECT_ID}
+      TF_VAR_project_number: {vars: GCP_PROJECT_NUMBER}
 
   # Applies on its own after an autoplan, without a review, once dev has nothing pending.
   sandbox:
     identity: sandbox
-    vars: {TF_VAR_env: sandbox}
+    vars:
+      TF_VAR_env: sandbox
+      TF_VAR_project_id: {vars: GCP_PROJECT_ID}
+      TF_VAR_project_number: {vars: GCP_PROJECT_NUMBER}
     split: false
     apply_mode: auto
     review: false
