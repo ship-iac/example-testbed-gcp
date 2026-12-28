@@ -1,5 +1,5 @@
 resource "google_storage_bucket_object" "failure" {
-  bucket  = "shipmate-example-${var.env}-160573387800"
+  bucket  = "shipmate-example-${var.env}-${var.project_number}"
   name    = "testbed/failure.txt"
   content = "fail = ${var.fail}"
 
