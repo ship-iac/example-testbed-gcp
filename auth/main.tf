@@ -1,5 +1,5 @@
 resource "google_storage_bucket_object" "auth" {
-  bucket  = "shipmate-example-${var.env}-160573387800"
+  bucket  = "shipmate-example-${var.env}-${var.project_number}"
   name    = "testbed/auth.txt"
   content = "auth 1"
 }

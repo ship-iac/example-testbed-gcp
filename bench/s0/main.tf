@@ -1,5 +1,5 @@
 resource "google_storage_bucket_object" "s0" {
-  bucket  = "shipmate-example-${var.env}-160573387800"
+  bucket  = "shipmate-example-${var.env}-${var.project_number}"
   name    = "testbed/bench/s0.txt"
   content = "release = ${var.release}"
 }

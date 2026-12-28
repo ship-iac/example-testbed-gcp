@@ -35,6 +35,20 @@ Each one starts with a new pull request, except the stale plan: it continues the
 
 Give every change a value the component has not had yet, and close the pull requests without merging. Then run `drift.yml` and comment `shipmate apply` on each open drift pull request: that restores `box` and `network`. `failure` needs no reset.
 
+## GitHub variables
+
+[`.github/shipmate-config.yml`](.github/shipmate-config.yml) reads every id from a repository variable and passes the first two to the components. When one is missing, every run stops.
+
+| Variable | Value |
+| --- | --- |
+| `GCP_PROJECT_ID` | the project's id |
+| `GCP_PROJECT_NUMBER` | the project's number, which also ends the name of every bucket |
+| `GCP_PROVIDER` | `projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>` |
+| `GCP_DEV_PLAN`, `GCP_DEV_APPLY`, `GCP_PROD_PLAN`, `GCP_PROD_APPLY`, `GCP_SANDBOX_APPLY` | the address of that service account |
+
+- A change to a variable takes effect on the next run, without a pull request. After a change to the first two, plan each open pull request again.
+- The ids are not secret: Actions logs and plan comments can show them.
+
 ## Unsafe settings
 
 - **`split: false` in `sandbox`.** Plans run with the account that applies, so code in a pull request can change `sandbox` before anyone reviews it. The account reaches only the two `sandbox` buckets.
