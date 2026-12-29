@@ -46,7 +46,8 @@ Give every change a value the component has not had yet, and close the pull requ
 | `GCP_PROVIDER` | `projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>` |
 | `GCP_DEV_PLAN`, `GCP_DEV_APPLY`, `GCP_PROD_PLAN`, `GCP_PROD_APPLY`, `GCP_SANDBOX_APPLY` | the address of that service account |
 
-- A change to a variable takes effect on the next run, without a pull request. After a change to the first two, plan each open pull request again.
+- A change to a variable takes effect on the next run, without a pull request.
+- Set the first two once. They choose the project and name every bucket, state included: with other values shipmate no longer manages what exists.
 - The ids are not secret: Actions logs and plan comments can show them.
 
 ## Unsafe settings
