@@ -46,7 +46,8 @@ Give every change a value the component has not had yet, and close the pull requ
 | `GCP_PROVIDER` | `projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>` |
 | `GCP_DEV_PLAN`, `GCP_DEV_APPLY`, `GCP_PROD_PLAN`, `GCP_PROD_APPLY`, `GCP_SANDBOX_APPLY` | the address of that service account |
 
-- A change to a variable takes effect on the next run, without a pull request. After a change to the first two, plan each open pull request again.
+- A change to a variable takes effect on the next run, without a pull request.
+- Do not change the first two on their own. The number names the state buckets: with another one, every component starts from an empty state and plans to create what already exists. Move the state first, and then plan each open pull request again.
 - The ids are not secret: Actions logs and plan comments can show them.
 
 ## Unsafe settings
