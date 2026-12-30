@@ -4,3 +4,7 @@ stack {
   tags  = ["env/dev", "graph"]
   after = ["/dns"]
 }
+
+globals   {
+ x=1
+}
