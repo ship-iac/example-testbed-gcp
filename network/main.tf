@@ -3,3 +3,7 @@ resource "google_storage_bucket_object" "network" {
   name    = "testbed/network.txt"
   content = "network 1"
 }
+
+   locals {
+ x=1
+}
