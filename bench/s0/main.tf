@@ -12,3 +12,4 @@ resource "terraform_data" "delay" {
     command = "sleep 90"
   }
 }
+# live

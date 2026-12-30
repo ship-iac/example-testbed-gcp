@@ -3,3 +3,4 @@ resource "google_storage_bucket_object" "dns" {
   name    = "testbed/dns.txt"
   content = "dns 2"
 }
+# live

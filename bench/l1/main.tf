@@ -3,3 +3,4 @@ resource "google_storage_bucket_object" "l1" {
   name    = "testbed/bench/l1.txt"
   content = "release = ${var.release}"
 }
+# live

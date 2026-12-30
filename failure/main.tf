@@ -19,3 +19,4 @@ resource "terraform_data" "failure" {
     command = var.fail == "apply" ? "exit 1" : "exit 0"
   }
 }
+# live

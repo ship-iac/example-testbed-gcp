@@ -3,3 +3,4 @@ resource "google_storage_bucket_object" "auth" {
   name    = "testbed/auth.txt"
   content = "auth 1"
 }
+# live

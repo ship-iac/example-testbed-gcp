@@ -3,3 +3,4 @@ resource "google_storage_bucket_object" "workers" {
   name    = "testbed/workers.txt"
   content = "workers 1"
 }
+# live
