@@ -1,1 +1,1 @@
-release = "bm50newo1-1798747143"
+release = "bm50newo2-1798747332"
