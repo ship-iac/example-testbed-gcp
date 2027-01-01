@@ -1,5 +1,6 @@
 # One state bucket per environment, from one block: OpenTofu reads the variables before it opens the backend.
 generate_hcl "backend.tf" {
+  condition = !tm_contains(terramate.stack.tags, "env/approval")
   content {
     terraform {
       backend "gcs" {
@@ -11,6 +12,7 @@ generate_hcl "backend.tf" {
 }
 
 generate_hcl "provider.tf" {
+  condition = !tm_contains(terramate.stack.tags, "env/approval")
   content {
     # OpenTofu ignores required_version in a .tf file, and tflint asks for it.
     language {
