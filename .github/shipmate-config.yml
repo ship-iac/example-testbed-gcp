@@ -47,10 +47,5 @@ environments:
     review: false
     needs: [dev]
 
-  # Temporary: names no identity, so its cells log in to no cloud. `approval-apply` needs an approval.
-  approval:
-    vars:
-      TF_VAR_env: approval
-
 # Adds the shipmate commands to plan comments.
 command_hints: true
